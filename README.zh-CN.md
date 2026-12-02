@@ -32,19 +32,22 @@ Inkling 2 Mini 快速配置在 RTX 3060 上使用 GSQ-RCO IQ2_S 和 DFlash2。Bu
 <a id="models"></a>
 ## 模型与性能
 
-**上下文包括输入、历史消息、模板、推理和输出。** 2026-10-24 已对十月的五个配置逐一使用全部输入预算，并**实际生成 8192 个输出 token**。主表改为这些长请求的结果，所有引擎采用相同的 HTTP 计时方法。每个长测量为预热后的一次运行，不是统计平均值。
+**上下文包括输入、历史消息、模板、推理和输出。** 2026-10-24 已对十月的五个配置逐一使用全部输入预算，并**实际生成 8192 个输出 token**。后五行采用十月的 HTTP 测试方法。每个长测量为预热后的一次运行，不是统计平均值。
 
 | 模型 | 引擎 | 总上下文 | 输入预算¹ | 输出¹ | Drafter | Prefill² | Decode² | 实测负载 | 量化 | 来源 / 配置 |
 |---|---|---|---|---|---|---|---|---|---|---|
+| **Inkling 2 Mini** | NInfer-all | 262144 | 196608 | 65536 | DFlash2 | — | OpenCode **98.15 tok/s**<br>短测 **101.35 tok/s**<br>TurboDerp 参考值 ≈57 tok/s | 8 次 OpenCode 会话 / 6 个短代码样本 | GSQ-RCO IQ2_S | [基础模型](https://huggingface.co/thinkingmachines/Inkling-2-Mini) · [配置与实测](docs/inkling.md) |
 | Qwen 3.6 35B A3B | FreeToken | 66560 | 58368 | 8192 | 无 | 1739.20 | 60.39 | 58368 + 8192 | NVFP4 ModelOpt （混合） | [原模型](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [权重](https://huggingface.co/nvidia/Qwen3.6-35B-A3B-NVFP4) · [配置](profiles/qwen3.6.json) |
 | Gemma 4 26B A4B | FreeToken | 66560 | 58368 | 8192 | 无 | 884.26 | 30.20 | 58368 + 8192 | NVFP4 ModelOpt （混合） | [原模型](https://huggingface.co/google/gemma-4-26B-A4B-it) · [权重](https://huggingface.co/nvidia/Gemma-4-26B-A4B-NVFP4) · [配置](profiles/gemma4.json) |
 | GPT-OSS 20B | FreeToken | 66560 | 58368 | 8192 | 无 | 1444.89 | 34.93 | 58368 + 8192 | MXFP4 | [原模型](https://huggingface.co/openai/gpt-oss-20b) · [权重](https://huggingface.co/openai/gpt-oss-20b) · [配置](profiles/gpt-oss.json) |
 | Flint 39.8B A2.5B | FreeToken | 73728 | 65536 | 8192 | 无 | 1521.29 | 50.33 | 65536 + 8192 | NVFP4 GGUF 官方 | [原模型](https://huggingface.co/RecursiveSI/flint) · [权重](https://huggingface.co/RecursiveSI/flint-nvfp4-gguf) · [配置](profiles/flint.json) |
 | NVIDIA Nemotron 3.5 Bolt E4B | llama.cpp | 65536 | 57344 | 8192 | BF16 DFlash | 1840.76 | 142.95 | 57344 + 8192 | Unsloth UD-Q8_K_XL GGUF （混合） | [原模型](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16) · [权重](https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF) · [配置](profiles/nemotron.json) |
 
-¹ 输入包含系统指令、模板和工具开销。8192 也是日常默认输出预算；**仅在吞吐测试中**使用 `ignore_eos` 强制达到该长度，正常使用遵循 EOS。计数采用 API token usage，包含没有可见文本的特殊 token。Nemotron 物理分配 65792 槽位，内部预留 256，客户端可用 65536。
+本机参考：TurboDerp EXL3 SC 2.60 搭配 DSpark 约为 57 tok/s（同一张 RTX 3060 上，6 次请求各生成 128 个 token 的中位数）。 [TurboDerp SC 2.60](https://huggingface.co/turboderp/Inkling-2-Mini-exl3/tree/sc_2.60bpw)
 
-² 有效 prefill = **未缓存** prompt token 数 / 首个非空文本或推理事件前的时间；decode =（输出 token 数 − 1）/ 首个内容事件到最终 usage 事件的间隔，包含末尾未显示的 token。包含本地服务开销及 token/分块计数影响。提示词由本仓库源码和不同的合成前缀构成。相同计时方法不代表不同模型的 tokenizer 或负载完全相同。这些测试验证容量和服务行为，不是一般编程质量评估。
+¹ **十月配置** · 输入包含系统指令、模板和工具开销。8192 也是日常默认输出预算；**仅在吞吐测试中**使用 `ignore_eos` 强制达到该长度，正常使用遵循 EOS。计数采用 API token usage，包含没有可见文本的特殊 token。Nemotron 物理分配 65792 槽位，内部预留 256，客户端可用 65536。
+
+² **十月配置** · 有效 prefill = **未缓存** prompt token 数 / 首个非空文本或推理事件前的时间；decode =（输出 token 数 − 1）/ 首个内容事件到最终 usage 事件的间隔，包含末尾未显示的 token。包含本地服务开销及 token/分块计数影响。提示词由本仓库源码和不同的合成前缀构成。相同计时方法不代表不同模型的 tokenizer 或负载完全相同。这些测试验证容量和服务行为，不是一般编程质量评估。
 
 [完整结果、缓存复用、工具循环和 API 检查](docs/validation.md) · [结构化摘要](evidence/validation-2026-10-24.json) · [完整请求、SSE 时间线、服务日志和 GPU 记录](evidence/logs/validation-2026-10-24)。此前短提示词与引擎周期性统计保留在各模型证据中，作为独立历史系列。
 
