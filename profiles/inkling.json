@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "inkling",
+  "name": "Inkling 2 Mini · Fast",
+  "engine": "ninfer",
+  "engine_revision": "d5af4f38be41384ad13444aa26b2bc1dd5a12eb6",
+  "status": "OpenCode Build, tested 2026-12-02",
+  "model": {
+    "repository": "WaveCut/Inkling-2-Mini-GSQ-RCO-IQ2_S-NInfer-v3",
+    "download_revision": "9f6294a755b91687b74a88231ed4e4133624ce3c",
+    "filename": "Inkling-2-Mini-GSQ-RCO-IQ2_S-ninfer-v3.ninfer",
+    "local_directory": "inkling",
+    "file_bytes": 10472926720,
+    "sha256": "203cbcc8585a511e3c20aae174a57e18315af9ff4a2b6d19098167b8ea19a5a2"
+  },
+  "context": {
+    "total_tokens": 262144,
+    "input_budget_with_reserved_output": 196608,
+    "output_tokens": 65536
+  },
+  "sampling": {
+    "temperature": 0.15,
+    "reasoning_effort": "low",
+    "thinking_budget": 256
+  },
+  "server_arguments": [
+    "--model-id",
+    "inkling-2-mini-fast",
+    "--max-concurrency",
+    "1",
+    "--max-context",
+    "262144",
+    "--kv-capacity",
+    "262144",
+    "--kv-dtype",
+    "rk4v4",
+    "--loop-kv",
+    "per-pass",
+    "--expert-residency",
+    "host",
+    "--expert-cache-mib",
+    "4480",
+    "--prefill-chunk",
+    "256",
+    "--spec",
+    "dflash2",
+    "--draft-tokens",
+    "7",
+    "--draft-min-p",
+    "0.85",
+    "--lookup-ngram",
+    "4",
+    "--disk-kv-gib",
+    "2",
+    "--disk-kv-restore"
+  ],
+  "evidence": "evidence/inkling"
+}

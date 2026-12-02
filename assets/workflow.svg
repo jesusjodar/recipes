@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="132" viewBox="0 0 1200 132" role="img" aria-labelledby="title">
+  <title id="title">Install, configure, serve, connect</title>
+  <rect width="1200" height="132" rx="14" fill="#eaf1ed"/>
+  <g fill="#203932" font-family="Helvetica,Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle">
+    <text x="150" y="79">Install</text><text x="450" y="79">Configure</text>
+    <text x="750" y="79">Serve</text><text x="1050" y="79">Connect</text>
+  </g>
+  <g fill="none" stroke="#53806d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M275 66h47m-10-10 10 10-10 10M575 66h47m-10-10 10 10-10 10M875 66h47m-10-10 10 10-10 10"/>
+  </g>
+</svg>

@@ -200,7 +200,7 @@ class CatalogTests(unittest.TestCase):
         for path in ROOT.glob('README*.md'):
             text = path.read_text()
             anchors = set(re.findall(r'<a id="([^"]+)"', text))
-            for name in ['qwen3.6', 'gemma4', 'gpt-oss', 'flint', 'nemotron']:
+            for name in ['qwen3.6', 'gemma4', 'gpt-oss', 'flint', 'nemotron', 'inkling']:
                 self.assertIn('profiles/' + name + '.json', text)
             for link in re.findall(r'\]\(([^)]+)\)', text):
                 if link.startswith('http'):

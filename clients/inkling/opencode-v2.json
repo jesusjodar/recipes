@@ -1,0 +1,234 @@
+{
+  "providers": {
+    "linux": {
+      "name": "Linux · IA",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://YOUR-LINUX-HOST:8180/v1",
+        "apiKey": "REPLACE_WITH_YOUR_GATEWAY_KEY",
+        "timeout": false,
+        "headerTimeout": 10800000,
+        "chunkTimeout": 10800000
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      },
+      "models": {
+        "inkling-2-mini-96k": {
+          "name": "Inkling · Respaldo",
+          "modelID": "inkling-2-mini-96k",
+          "limit": {
+            "context": 98176,
+            "input": 81792,
+            "output": 16384
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "temperature": true,
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          },
+          "variants": [
+            {
+              "id": "none",
+              "headers": {
+                "X-Inkling-Effort": "none"
+              },
+              "body": {
+                "reasoning_effort": "none"
+              }
+            },
+            {
+              "id": "minimal",
+              "headers": {
+                "X-Inkling-Effort": "minimal"
+              },
+              "body": {
+                "reasoning_effort": "minimal"
+              }
+            },
+            {
+              "id": "low",
+              "headers": {
+                "X-Inkling-Effort": "low"
+              },
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "headers": {
+                "X-Inkling-Effort": "medium"
+              },
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "headers": {
+                "X-Inkling-Effort": "high"
+              },
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "headers": {
+                "X-Inkling-Effort": "xhigh"
+              },
+              "body": {
+                "reasoning_effort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "headers": {
+                "X-Inkling-Effort": "max"
+              },
+              "body": {
+                "reasoning_effort": "max"
+              }
+            }
+          ]
+        },
+        "inkling-2-mini-fast": {
+          "name": "Inkling · Rápido",
+          "modelID": "inkling-2-mini-fast",
+          "limit": {
+            "context": 262144,
+            "input": 196608,
+            "output": 65536
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "temperature": true,
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          },
+          "variants": [
+            {
+              "id": "none",
+              "headers": {
+                "X-Inkling-Effort": "none"
+              },
+              "body": {
+                "reasoning_effort": "none"
+              }
+            },
+            {
+              "id": "minimal",
+              "headers": {
+                "X-Inkling-Effort": "minimal"
+              },
+              "body": {
+                "reasoning_effort": "minimal"
+              }
+            },
+            {
+              "id": "low",
+              "headers": {
+                "X-Inkling-Effort": "low"
+              },
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "headers": {
+                "X-Inkling-Effort": "medium"
+              },
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "headers": {
+                "X-Inkling-Effort": "high"
+              },
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "headers": {
+                "X-Inkling-Effort": "xhigh"
+              },
+              "body": {
+                "reasoning_effort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "headers": {
+                "X-Inkling-Effort": "max"
+              },
+              "body": {
+                "reasoning_effort": "max"
+              }
+            },
+            {
+              "id": "interactivo",
+              "body": {
+                "temperature": 0.15,
+                "reasoning_effort": "low",
+                "thinking_budget": 256
+              },
+              "headers": {
+                "X-Inkling-Effort": "low"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "model": "linux/inkling-2-mini-fast#interactivo",
+  "default_agent": "build",
+  "agents": {
+    "build": {
+      "model": {
+        "providerID": "linux",
+        "model": "inkling-2-mini-fast",
+        "variant": "interactivo"
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "confirmacion": [
+    {
+      "seconds": 19.0,
+      "passed": 14,
+      "total": 14,
+      "only_target": true,
+      "calls": 3,
+      "tokens": 880,
+      "cache": 0,
+      "tag": "confirm-alternate-cold",
+      "profile": "alternate",
+      "phase": "cold",
+      "decode": 98.28
+    },
+    {
+      "seconds": 13.31,
+      "passed": 14,
+      "total": 14,
+      "only_target": true,
+      "calls": 3,
+      "tokens": 1020,
+      "cache": 8030,
+      "tag": "confirm-alternate-warm",
+      "profile": "alternate",
+      "phase": "warm",
+      "decode": 105.02
+    },
+    {
+      "seconds": 23.9,
+      "passed": 13,
+      "total": 14,
+      "only_target": true,
+      "calls": 6,
+      "tokens": 1189,
+      "cache": 0,
+      "tag": "confirm-base-cold",
+      "profile": "base",
+      "phase": "cold",
+      "decode": 97.23
+    },
+    {
+      "seconds": 12.13,
+      "passed": 14,
+      "total": 14,
+      "only_target": true,
+      "calls": 3,
+      "tokens": 875,
+      "cache": 8030,
+      "tag": "confirm-base-warm",
+      "profile": "base",
+      "phase": "warm",
+      "decode": 91.79
+    }
+  ],
+  "contexto": [
+    {
+      "profile": "alternate",
+      "input": 83242,
+      "success": true
+    },
+    {
+      "profile": "base",
+      "input": 83242,
+      "success": true
+    }
+  ],
+  "produccion": {
+    "seconds": 20.89,
+    "passed": 14,
+    "total": 14,
+    "only_target": true,
+    "calls": 4,
+    "tokens": 1025,
+    "cache": 7680,
+    "decode": 97.97
+  },
+  "parametros_activos": [
+    7,
+    0.85,
+    false,
+    4
+  ]
+}

@@ -172,8 +172,11 @@ def complete_model(p):
 
 
 def download(p):
-    if p['engine'] == 'llama-cpp':
-        for item, destination in [(p['model'], model_path(p)), (p['drafter'], drafter_path(p))]:
+    if p['engine'] in ('llama-cpp', 'ninfer'):
+        files = [(p['model'], model_path(p))]
+        if p['engine'] == 'llama-cpp':
+            files.append((p['drafter'], drafter_path(p)))
+        for item, destination in files:
             blob = {**item, 'url': 'https://huggingface.co/' + item['repository'] + '/resolve/'
                     + item['download_revision'] + '/' + item['filename']}
             verified_download(blob, destination)
@@ -214,6 +217,20 @@ def serve(p, args):
     path = model_path(p)
     env = dict(os.environ)
     env.pop('PYTHONPATH', None)
+    if p['engine'] == 'ninfer':
+        directory = Path(env.get('NINFER_DIR', RUNTIME / 'ninfer')).expanduser()
+        cache = Path(env.get('XDG_RUNTIME_DIR', RUNTIME)) / 'recipes-inkling-kv'
+        env['LD_LIBRARY_PATH'] = os.pathsep.join(filter(None, [str(directory / 'backends/cuda13'), env.get('LD_LIBRARY_PATH')]))
+        command = [str(directory / 'ninfer-serve'), str(path), '--host', '127.0.0.1',
+                   '--port', str(args.port), *p['server_arguments'], '--disk-kv-path', str(cache)]
+        if args.print_command:
+            print(shlex.join(command))
+            return
+        if not complete_model(p):
+            raise RuntimeError('Run ./recipes download inkling first')
+        cache.mkdir(mode=0o700, parents=True, exist_ok=True)
+        env['CUDA_VISIBLE_DEVICES'] = select_gpu(args.gpu)
+        os.execve(command[0], command, env)
     is_llama = p['engine'] == 'llama-cpp'
     if is_llama:
         binary, cuda = llama_paths()
@@ -293,6 +310,8 @@ def serve(p, args):
 
 
 def desktop(p, args):
+    if p['engine'] == 'ninfer':
+        raise RuntimeError('Use the Inkling OpenCode profile in clients/inkling.')
     if p['engine'] == 'llama-cpp':
         raise RuntimeError('Nemotron uses llama.cpp; this recipe has no FreeToken Desktop profile.')
     path = Path(args.config).expanduser()

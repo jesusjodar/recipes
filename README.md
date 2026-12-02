@@ -1,4 +1,4 @@
-![recipes — measured local AI configurations](assets/recipes-blueprint.png)
+![recipes — measured local AI configurations](assets/recipes.svg)
 
 # recipes
 
@@ -7,6 +7,10 @@
 My local inference recipes for **AMD Ryzen 5 5600X · RTX 3060 12 GiB · 32 GiB RAM**: model files, engine pins, automatic launchers, agent clients and measured performance. **Text only, one generation at a time.** Published with sanitized evidence and reproducible validation commands.
 
 Inventory and full-context validation: **2026-10-24**. Historical comparisons from October 22–23 are retained separately. These are the selected profiles among the settings tried on this machine, not proof of a global optimum.
+
+## Current OpenCode setup
+
+The fast Inkling 2 Mini profile runs GSQ-RCO IQ2_S with DFlash2 on the RTX 3060. Build uses it over Tailscale, with a 60-second idle timeout and a separate 96K fallback. [Setup, benchmarks and client configuration](docs/inkling.md) · [JSON](profiles/inkling.json)
 
 ## Contents
 
@@ -28,7 +32,7 @@ Inventory and full-context validation: **2026-10-24**. Historical comparisons fr
 <a id="models"></a>
 ## Models and performance
 
-**Context includes input, history, templates, reasoning and output.** All five published profiles were tested with their full input budget plus **8192 actual generated tokens** on 2026-10-24. The main table now reports those long requests, using the same HTTP timing protocol for every engine. Each long measurement is one run after a warmup, not a statistical average.
+**Context includes input, history, templates, reasoning and output.** The five October profiles were tested with their full input budget plus **8192 actual generated tokens** on 2026-10-24. The main table now reports those long requests, using the same HTTP timing protocol for every engine. Each long measurement is one run after a warmup, not a statistical average.
 
 | Model | Engine | Total context | Input budget¹ | Output¹ | Drafter | Prefill² | Decode² | Measured workload | Quantization | Sources / config |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -54,7 +58,7 @@ An RTX 2070 8 GiB is also installed. Earlier mixed GPU experiments were affected
 <a id="quick-start"></a>
 ## Quick start
 
-![From weights to workflow](assets/workflow-blueprint.png)
+![From weights to workflow](assets/workflow.svg)
 
 Requirements: Linux x86_64, Python 3.12+, a C/C++ compiler for Triton host stubs, Git, an NVIDIA driver compatible with the selected CUDA runtime, enough disk/RAM, and [`uv`](https://docs.astral.sh/uv/getting-started/installation/) for FreeToken. FreeToken uses pinned CPython 3.12 wheels and may need a CUDA 13 toolkit for uncached kernels. Nemotron uses the official llama.cpp b11828 CUDA 13.4 binary/runtime archives, with verified SHA-256 hashes.
 
@@ -82,7 +86,7 @@ Run **one server at a time**, wait for `LISTO`, then connect a client. Stop othe
 ./recipes serve nemotron --print-command
 ```
 
-Downloads default to `~/.freetoken/models`; set `RECIPES_MODEL_DIR` for another library. Nemotron also reuses the existing `~/Desktop/AI/models` files when present and hash verified. Its engine archives can be reused from `~/Desktop/AI/bin`. All five current targets have full-file SHA-256 verification against their pinned Hub blobs; the original historical runs remain separately dated. Existing local shards are reused after the recorded integrity checks. Nemotron's drafters are also hash verified. [Inventory](evidence/inventory.json) · [Runtime pins](runtime.json).
+Downloads default to `~/.freetoken/models`; set `RECIPES_MODEL_DIR` for another library. Nemotron also reuses the existing `~/Desktop/AI/models` files when present and hash verified. Its engine archives can be reused from `~/Desktop/AI/bin`. The five October targets have full-file SHA-256 verification against their pinned Hub blobs; the original historical runs remain separately dated. Existing local shards are reused after the recorded integrity checks. Nemotron's drafters are also hash verified. [Inventory](evidence/inventory.json) · [Runtime pins](runtime.json).
 
 <a id="recipes"></a>
 ## Model recipes
@@ -296,13 +300,13 @@ profiles/        model, engine, launch arguments, context and output policy
 clients/         per-model OpenCode, Hermes, Codex and Claude examples
 evidence/        measurements, inventory and sanitized logs
 scripts/         install, download, serve, Desktop merge and benchmarks
-assets/          two original blueprint banners generated with ImageGen
+assets/          banners drawn in SVG
 docs/            methodology, recovery, Desktop, clients and artwork provenance
 runtime.json     engine pins, archive/wheel hashes and Flint commit
 ```
 
 Add a profile, pinned source, real benchmark workload/logs, client examples and a table row for each new recipe. Keep reserved capacity, tested workload and intended output separate. Supporting documents are mainly in Spanish; all three READMEs contain the complete usage overview.
 
-[MIT](LICENSE) covers original recipes/scripts; engines and models retain their own licenses. Nemotron is under **OpenMDW-1.1**; consult each upstream model card. [Banner prompts and provenance](docs/artwork.md): original ImageGen blueprint artwork, not official logos or performance certification.
+[MIT](LICENSE) covers original recipes/scripts; engines and models retain their own licenses. Nemotron is under **OpenMDW-1.1**; consult each upstream model card. [Banner source files](docs/artwork.md).
 
 Sources: [FreeToken](https://github.com/FlashML-org/FreeToken) · [llama.cpp b11828](https://github.com/ggml-org/llama.cpp/releases/tag/b11828) · [OpenCode](https://opencode.ai/v2/docs/providers) · [Hermes](https://hermes-agent.nousresearch.com/docs/integrations/providers) · [OpenAI configuration](https://learn.chatgpt.com/docs/config-file/config-reference) · [Claude gateway](https://code.claude.com/docs/en/llm-gateway-connect).

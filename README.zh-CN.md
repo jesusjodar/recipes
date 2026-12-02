@@ -1,4 +1,4 @@
-![recipes — 本地 AI 推理实测配置](assets/recipes-blueprint.png)
+![recipes — 本地 AI 推理实测配置](assets/recipes.svg)
 
 # recipes
 
@@ -7,6 +7,10 @@
 我的本地推理配置，面向 **AMD Ryzen 5 5600X · RTX 3060 12 GiB · 32 GiB 内存**。包含模型权重来源、固定引擎版本、自动启动脚本、智能体客户端配置和实测性能。**仅文本，每次只运行一个生成请求。** 现已公开，包含脱敏证据和可复现的验证命令。
 
 清点与满预算验证日期：**2026-10-24**。10 月 22–23 日的历史对比数据单独保留。这些是在本机已尝试配置中选出的方案，不代表已证明的全局最优值。
+
+## 当前 OpenCode 配置
+
+Inkling 2 Mini 快速配置在 RTX 3060 上使用 GSQ-RCO IQ2_S 和 DFlash2。Build 通过 Tailscale 访问，空闲 60 秒后卸载模型，另有独立的 96K 备用配置。 [安装、实测数据和客户端配置](docs/inkling.md) · [JSON](profiles/inkling.json)
 
 ## 目录
 
@@ -28,7 +32,7 @@
 <a id="models"></a>
 ## 模型与性能
 
-**上下文包括输入、历史消息、模板、推理和输出。** 2026-10-24 已对五个公开配置逐一使用全部输入预算，并**实际生成 8192 个输出 token**。主表改为这些长请求的结果，所有引擎采用相同的 HTTP 计时方法。每个长测量为预热后的一次运行，不是统计平均值。
+**上下文包括输入、历史消息、模板、推理和输出。** 2026-10-24 已对十月的五个配置逐一使用全部输入预算，并**实际生成 8192 个输出 token**。主表改为这些长请求的结果，所有引擎采用相同的 HTTP 计时方法。每个长测量为预热后的一次运行，不是统计平均值。
 
 | 模型 | 引擎 | 总上下文 | 输入预算¹ | 输出¹ | Drafter | Prefill² | Decode² | 实测负载 | 量化 | 来源 / 配置 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -54,7 +58,7 @@ Ryzen 5 5600X，6 核 / 12 线程，标称 32 GiB 内存，RTX 3060 12 GiB（SM8
 <a id="quick-start"></a>
 ## 快速开始
 
-![从权重到工作流](assets/workflow-blueprint.png)
+![从权重到工作流](assets/workflow.svg)
 
 要求：Linux x86_64、Python 3.12+、用于 Triton 主机代码的 C/C++ 编译器、Git、兼容所选 CUDA 运行时的 NVIDIA 驱动，以及足够的磁盘和内存。FreeToken 还需要 [`uv`](https://docs.astral.sh/uv/getting-started/installation/)。FreeToken 使用固定的 CPython 3.12 wheel；未缓存的内核可能需要 CUDA 13 工具包。Nemotron 使用 llama.cpp b11828 的官方 CUDA 13.4 二进制及运行时压缩包，并验证 SHA-256。
 
@@ -82,7 +86,7 @@ cd recipes
 ./recipes serve nemotron --print-command
 ```
 
-默认权重目录为 `~/.freetoken/models`；可用 `RECIPES_MODEL_DIR` 指定其他目录。Nemotron 也会复用已存在且哈希正确的 `~/Desktop/AI/models` 文件，引擎压缩包可从 `~/Desktop/AI/bin` 复用。五个当前主模型均已完整计算 SHA-256，并与固定 Hub 版本的 blob 对照；历史运行仍保留独立日期。经过记录的完整性核验后复用本地分片。Nemotron 的 drafters 也已验证哈希。[清单](evidence/inventory.json) · [固定运行时版本](runtime.json)。
+默认权重目录为 `~/.freetoken/models`；可用 `RECIPES_MODEL_DIR` 指定其他目录。Nemotron 也会复用已存在且哈希正确的 `~/Desktop/AI/models` 文件，引擎压缩包可从 `~/Desktop/AI/bin` 复用。十月的五个主模型均已完整计算 SHA-256，并与固定 Hub 版本的 blob 对照；历史运行仍保留独立日期。经过记录的完整性核验后复用本地分片。Nemotron 的 drafters 也已验证哈希。[清单](evidence/inventory.json) · [固定运行时版本](runtime.json)。
 
 <a id="recipes"></a>
 ## 各模型配置
@@ -296,13 +300,13 @@ profiles/        模型、引擎、启动参数、上下文和输出策略
 clients/         各模型的 OpenCode、Hermes、Codex、Claude 配置
 evidence/        测量、清单和脱敏日志
 scripts/         安装、下载、服务、Desktop 合并和基准
-assets/          两张 ImageGen 原创蓝图风格横幅
+assets/          手写 SVG 横幅
 docs/            方法、恢复、Desktop、客户端及图片来源
 runtime.json     固定版本、压缩包/wheel 哈希和 Flint 提交
 ```
 
 新增配方需要配置文件、固定权重来源、实际测量负载/日志、客户端示例和表格条目。必须区分预留容量、已测负载和目标输出。辅助文档主要为西班牙语；三个 README 均包含完整使用概览。
 
-[MIT](LICENSE) 适用于原创配置和脚本；引擎与模型遵循各自许可证。Nemotron 采用 **OpenMDW-1.1**，请查阅上游模型卡。[横幅提示词与来源](docs/artwork.md)：ImageGen 生成的原创蓝图风格图片，不是官方标志，也不构成性能认证。
+[MIT](LICENSE) 适用于原创配置和脚本；引擎与模型遵循各自许可证。Nemotron 采用 **OpenMDW-1.1**，请查阅上游模型卡。[横幅源文件](docs/artwork.md).
 
 来源：[FreeToken](https://github.com/FlashML-org/FreeToken) · [llama.cpp b11828](https://github.com/ggml-org/llama.cpp/releases/tag/b11828) · [OpenCode](https://opencode.ai/v2/docs/providers) · [Hermes](https://hermes-agent.nousresearch.com/docs/integrations/providers) · [OpenAI 配置](https://learn.chatgpt.com/docs/config-file/config-reference) · [Claude 网关](https://code.claude.com/docs/en/llm-gateway-connect)。

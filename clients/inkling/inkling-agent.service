@@ -1,0 +1,11 @@
+[Unit]
+Description=Inkling EXL3 fallback
+PartOf=recipes-inkling-gateway.service
+
+[Service]
+WorkingDirectory=%h/.local/share/recipes/.runtime/inkling-exl3
+EnvironmentFile=-%h/.config/recipes/inkling.env
+Environment=TORCH_CUDA_ARCH_LIST=8.6 EXL3_LOAD_ARENA=0 PYTORCH_ALLOC_CONF=expandable_segments:True
+ExecStart=%h/.local/share/recipes/.runtime/inkling-exl3/.venv/bin/python -m uvicorn serve:app --host 127.0.0.1 --port 18181 --no-access-log
+UMask=0077
+TimeoutStopSec=45

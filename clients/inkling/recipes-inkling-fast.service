@@ -1,0 +1,9 @@
+[Unit]
+Description=Inkling fast inference
+PartOf=recipes-inkling-gateway.service
+
+[Service]
+EnvironmentFile=-%h/.config/recipes/inkling.env
+ExecStart=%h/.local/share/recipes/recipes serve inkling --port 19390
+UMask=0077
+TimeoutStopSec=45

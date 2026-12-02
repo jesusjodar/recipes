@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-labelledby="title desc">
+  <title id="title">recipes</title>
+  <desc id="desc">Local inference on a Ryzen 5 5600X and RTX 3060. Three stacked cards form the repository mark.</desc>
+  <rect width="1200" height="240" rx="18" fill="#121b21"/>
+  <g transform="translate(62 68)" fill="none" stroke="#88d8bf" stroke-width="4" stroke-linejoin="round">
+    <path d="m0 33 53-29 53 29-53 29z"/>
+    <path d="m0 56 53 29 53-29m-106 23 53 29 53-29"/>
+  </g>
+  <text x="209" y="139" fill="#f3f5ef" font-family="Helvetica,Arial,sans-serif" font-size="90" font-weight="700" letter-spacing="-4">recipes</text>
+  <text x="214" y="181" fill="#afc7c0" font-family="Helvetica,Arial,sans-serif" font-size="25">Local AI inference</text>
+  <path d="M845 71v98" stroke="#425450" stroke-width="2"/>
+  <g fill="#e1eae5" font-family="Helvetica,Arial,sans-serif">
+    <text x="880" y="112" font-size="26">RTX 3060 · 12 GiB</text>
+    <text x="880" y="148" fill="#afc7c0" font-size="23">Ryzen 5 5600X</text>
+  </g>
+</svg>

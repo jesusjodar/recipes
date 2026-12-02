@@ -1,0 +1,12 @@
+[Unit]
+Description=Inkling API on Tailscale
+
+[Service]
+EnvironmentFile=-%h/.config/recipes/inkling.env
+ExecStart=%h/.local/share/recipes/.runtime/inkling-gateway/bin/python %h/.local/share/recipes/clients/inkling/gateway.py
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=default.target

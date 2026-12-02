@@ -1,4 +1,4 @@
-![recipes — configuraciones de IA local medidas](assets/recipes-blueprint.png)
+![recipes — configuraciones de IA local medidas](assets/recipes.svg)
 
 # recipes
 
@@ -7,6 +7,10 @@
 Mis recetas de inferencia local para **AMD Ryzen 5 5600X · RTX 3060 12 GiB · 32 GiB RAM**: pesos, versiones de engines, lanzadores automáticos, clientes agénticos y rendimiento medido. **Solo texto y una generación simultánea.** Publicado con evidencias saneadas y comandos para reproducir las pruebas.
 
 Inventario y validación de contexto completo: **24-10-2026**. Las comparativas históricas del 22–23 de octubre se conservan por separado. Son los perfiles elegidos entre los ajustes probados en este equipo; no demuestran un óptimo global.
+
+## Configuración actual de OpenCode
+
+El perfil rápido de Inkling 2 Mini usa GSQ-RCO IQ2_S con DFlash2 en la RTX 3060. Build accede por Tailscale, con descarga tras 60 segundos de inactividad y un respaldo independiente de 96K. [Instalación, mediciones y configuración del cliente](docs/inkling.md) · [JSON](profiles/inkling.json)
 
 ## Índice
 
@@ -28,7 +32,7 @@ Inventario y validación de contexto completo: **24-10-2026**. Las comparativas 
 <a id="models"></a>
 ## Modelos y rendimiento
 
-**El contexto incluye entrada, historial, plantillas, razonamiento y salida.** Los cinco perfiles publicados se probaron con todo su presupuesto de entrada y **8192 tokens de salida reales** el 24-10-2026. La tabla principal muestra esas peticiones largas, con el mismo método HTTP para todos los engines. Cada medición larga es una ejecución tras calentamiento, no una media estadística.
+**El contexto incluye entrada, historial, plantillas, razonamiento y salida.** Los cinco perfiles de octubre se probaron con todo su presupuesto de entrada y **8192 tokens de salida reales** el 24-10-2026. La tabla principal muestra esas peticiones largas, con el mismo método HTTP para todos los engines. Cada medición larga es una ejecución tras calentamiento, no una media estadística.
 
 | Modelo | Engine | Contexto total | Entrada reservando salida¹ | Salida¹ | Drafter | Prefill² | Decode² | Carga medida | Cuantización | Fuentes / config |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -54,7 +58,7 @@ También hay una RTX 2070 de 8 GiB. Los experimentos anteriores con ambas GPU su
 <a id="quick-start"></a>
 ## Inicio rápido
 
-![De los pesos al flujo de trabajo](assets/workflow-blueprint.png)
+![De los pesos al flujo de trabajo](assets/workflow.svg)
 
 Requisitos: Linux x86_64, Python 3.12+, compilador C/C++ para los stubs de Triton, Git, driver NVIDIA compatible con el runtime CUDA elegido, espacio/RAM y [`uv`](https://docs.astral.sh/uv/getting-started/installation/) para FreeToken. FreeToken usa wheels CPython 3.12 fijados y puede necesitar toolkit CUDA 13 para kernels sin caché. Nemotron usa binarios/runtime oficiales de llama.cpp b11828 CUDA 13.4 con SHA-256 verificado.
 
@@ -82,7 +86,7 @@ Ejecuta **un servidor cada vez** y espera a `LISTO` antes de conectar el cliente
 ./recipes serve nemotron --print-command
 ```
 
-La biblioteca predeterminada es `~/.freetoken/models`; usa `RECIPES_MODEL_DIR` para cambiarla. Nemotron también reutiliza los archivos de `~/Desktop/AI/models` si existen y sus hashes son correctos. Sus archivos de engine pueden reutilizarse desde `~/Desktop/AI/bin`. Los cinco modelos actuales tienen verificación SHA-256 completa contra los blobs del Hub de sus revisiones fijadas; las ejecuciones históricas mantienen su fecha separada. Se reutilizan los shards locales tras la comprobación registrada. Los drafters de Nemotron también están verificados. [Inventario](evidence/inventory.json) · [Versiones fijadas](runtime.json).
+La biblioteca predeterminada es `~/.freetoken/models`; usa `RECIPES_MODEL_DIR` para cambiarla. Nemotron también reutiliza los archivos de `~/Desktop/AI/models` si existen y sus hashes son correctos. Sus archivos de engine pueden reutilizarse desde `~/Desktop/AI/bin`. Los cinco modelos de octubre tienen verificación SHA-256 completa contra los blobs del Hub de sus revisiones fijadas; las ejecuciones históricas mantienen su fecha separada. Se reutilizan los shards locales tras la comprobación registrada. Los drafters de Nemotron también están verificados. [Inventario](evidence/inventory.json) · [Versiones fijadas](runtime.json).
 
 <a id="recipes"></a>
 ## Recetas por modelo
@@ -296,13 +300,13 @@ profiles/        modelo, engine, argumentos, contexto y política de salida
 clients/         ejemplos de OpenCode, Hermes, Codex y Claude por modelo
 evidence/        mediciones, inventario y logs saneados
 scripts/         instalación, descarga, serving, Desktop y benchmarks
-assets/          dos banners blueprint originales generados con ImageGen
+assets/          banners dibujados en SVG
 docs/            método, recuperación, Desktop, clientes y arte
 runtime.json     versiones, hashes de archivos y commit Flint
 ```
 
 Cada receta nueva necesita perfil, fuente fijada, carga real/logs, ejemplos de clientes y fila en la tabla. Mantén separadas capacidad reservada, carga medida y salida pretendida. Los documentos de apoyo están principalmente en español; los tres README incluyen la guía de uso completa.
 
-La [MIT](LICENSE) cubre las recetas/scripts propios; engines y modelos mantienen sus licencias. Nemotron usa **OpenMDW-1.1**; consulta las fichas de cada modelo. [Prompts y procedencia de los banners](docs/artwork.md): arte blueprint original creado con ImageGen, sin logos oficiales ni certificación de rendimiento.
+La [MIT](LICENSE) cubre las recetas/scripts propios; engines y modelos mantienen sus licencias. Nemotron usa **OpenMDW-1.1**; consulta las fichas de cada modelo. [Código de los banners](docs/artwork.md).
 
 Fuentes: [FreeToken](https://github.com/FlashML-org/FreeToken) · [llama.cpp b11828](https://github.com/ggml-org/llama.cpp/releases/tag/b11828) · [OpenCode](https://opencode.ai/v2/docs/providers) · [Hermes](https://hermes-agent.nousresearch.com/docs/integrations/providers) · [Configuración OpenAI](https://learn.chatgpt.com/docs/config-file/config-reference) · [Gateway Claude](https://code.claude.com/docs/en/llm-gateway-connect).
